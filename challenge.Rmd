@@ -1,0 +1,61 @@
+---
+title: "Challenge"
+author: "Mark London"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r}
+library(data.table)
+my_df <- data.table(read.csv("example.csv"))
+
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r}
+plot(my_df)
+```
+
+
+### Add a difference column
+
+```{r}
+my_df[, the_diff := Y - X]
+```
+
+### Add an index
+
+
+```{r}
+
+my_df[, the_index := 1:.N]
+
+```
+
+### Plot index vs the difference
+
+```{r,echo=FALSE}
+my_df[, plot(the_index, the_diff)]
+my_df[, lines(the_index, the_diff)]
+```
+
+
+### Now lets save the whole data table as a csv
+
+```{r}
+write.csv(x = my_df, file = "processed.csv", row.names = FALSE)
+```
+
